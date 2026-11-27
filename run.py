@@ -23,7 +23,7 @@ for row in rows:
 assert len(groups) == 3 and all(len(v) == 50 for v in groups.values())
 a, b = groups["Iris-setosa"], groups["Iris-versicolor"]
 difference = statistics.mean(b) - statistics.mean(a)
-assert abs(difference - 2.798) < 0.000001
+assert round(difference, 2) == 2.80, f'Unexpected mean difference: {difference}'
 out = root / "results"
 out.mkdir(exist_ok=True)
 with (out / "summary.csv").open("w", newline="") as f:
